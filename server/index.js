@@ -2,6 +2,8 @@ import "dotenv/config";
 import express from "express";
 import db from "./db.js";
 import voluntarios from "./routes/voluntarios.js";
+import atividades from "./routes/atividades.js";
+import inscricoes from "./routes/inscricoes.js";
 
 const app = express();
 app.use(express.json());
@@ -17,6 +19,8 @@ app.get("/api/health", async (req, res) => {
 });
 
 app.use("/api/voluntarios", voluntarios);
+app.use("/api/atividades", atividades);
+app.use("/api/inscricoes", inscricoes);
 
 // Tratamento final de erros: qualquer erro não tratado nas rotas chega aqui.
 app.use((erro, req, res, _next) => {
