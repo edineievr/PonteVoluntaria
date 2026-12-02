@@ -35,3 +35,11 @@ export function validarInscricao(dados = {}) {
   }
   return null;
 }
+
+export function validarLogin(dados = {}) {
+  const { email, senha } = dados;
+  if (typeof email !== "string" || typeof senha !== "string" || !email || !senha) {
+    return "Informe e-mail e senha";
+  }
+  return null;
+}
