@@ -236,6 +236,38 @@ button:disabled {
   background: var(--cor-erro-fundo);
 }
 
+.mensagem.info {
+  color: var(--cor-suave);
+  background: #eef2f7;
+}
+
+/* Nome de quem entrou e botão Sair, no topo */
+.sessao {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.usuario {
+  color: #cfdaea;
+  font-size: 0.875rem;
+}
+
+/* Tela de login */
+.login {
+  max-width: 360px;
+  margin: 10vh auto;
+}
+
+.login h1 {
+  text-align: center;
+}
+
+.login button {
+  width: 100%;
+}
+
 /* Atividades da inscrição: no celular, atividade em cima e horas e botão embaixo */
 .linha-atividade {
   display: grid;
@@ -318,7 +350,8 @@ button:disabled {
     justify-content: space-between;
   }
 
-  nav {
+  nav,
+  .sessao {
     margin-top: 0;
   }
 

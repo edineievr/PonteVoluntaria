@@ -1,11 +1,32 @@
 // Todas as chamadas à API passam por aqui. As telas nunca usam fetch diretamente.
+const CHAVE_TOKEN = "pontevoluntaria_token";
+const CHAVE_NOME = "pontevoluntaria_usuario";
+
+export function lerToken() {
+  return localStorage.getItem(CHAVE_TOKEN);
+}
+
+export function lerNomeUsuario() {
+  return localStorage.getItem(CHAVE_NOME);
+}
+
+export function sair() {
+  localStorage.removeItem(CHAVE_TOKEN);
+  localStorage.removeItem(CHAVE_NOME);
+}
 
 async function requisicao(caminho, opcoes = {}) {
+  const token = lerToken();
   let resposta;
   try {
     resposta = await fetch(`/api${caminho}`, {
       ...opcoes,
-      headers: { "Content-Type": "application/json", ...opcoes.headers },
+      headers: {
+        "Content-Type": "application/json",
+        // O token do login vai em todas as requisições, no formato que o middleware espera
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...opcoes.headers,
+      },
     });
   } catch {
     throw new Error("Sem conexão com o servidor. Verifique se o frontend está rodando.");
@@ -21,6 +42,17 @@ async function requisicao(caminho, opcoes = {}) {
     );
   }
   return dados;
+}
+
+// Login: se der certo, guarda o token e o nome no navegador
+export async function entrar(email, senha) {
+  const dados = await requisicao("/auth/login", {
+    method: "POST",
+    body: JSON.stringify({ email, senha }),
+  });
+  localStorage.setItem(CHAVE_TOKEN, dados.token);
+  localStorage.setItem(CHAVE_NOME, dados.usuario.nome);
+  return dados.usuario;
 }
 
 // Voluntários
