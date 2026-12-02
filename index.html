@@ -1,13 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pontevoluntaria</title>
+    <title>Ponte Voluntária</title>
   </head>
   <body>
-    <div id="app"></div>
+    <header class="topo">
+      <a class="marca" href="#/voluntarios">Ponte Voluntária</a>
+      <nav aria-label="Principal">
+        <a href="#/voluntarios">Voluntários</a>
+        <a href="#/inscricoes/nova">Nova inscrição</a>
+        <a href="#/inscricoes">Inscrições</a>
+      </nav>
+    </header>
+
+    <main id="app"></main>
+
+    <footer class="rodape">API: <span id="status-api">verificando...</span></footer>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
