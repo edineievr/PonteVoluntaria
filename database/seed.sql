@@ -4,6 +4,13 @@
 SET NAMES utf8mb4;
 USE pontevoluntaria;
 
+-- Usuário de demonstração
+-- e-mail: coordenacao@exemplo.com senha: pontevoluntaria123
+-- O banco guarda só o hash bcrypt da senha, nunca a senha.
+INSERT INTO usuario (nome, email, senha_hash) VALUES
+  ('Coordenação Demo', 'coordenacao@exemplo.com',
+   '$2b$10$AHwH2aaShaixW7OEzXNPw.8Mhng8AFWy/wou6p1Laexp9lFSKI1Jy');
+
 INSERT INTO projeto (nome, ong) VALUES
   ('Casa de Apoio GACCH', 'GACCH – Grupo de Apoio às Crianças com Câncer e Hemopatias');
 
