@@ -1,0 +1,105 @@
+### Saúde da API
+GET http://localhost:3000/api/health
+
+### Voluntários: listar
+GET http://localhost:3000/api/voluntarios
+
+### Voluntários: buscar por id
+GET http://localhost:3000/api/voluntarios/1
+
+### Voluntários: id inexistente, deve responder 404
+GET http://localhost:3000/api/voluntarios/999
+
+### Voluntários: cadastrar, deve responder 201
+POST http://localhost:3000/api/voluntarios
+Content-Type: application/json
+
+{ "nome": "Elisa Prado", "email": "elisa.prado@exemplo.com", "telefone": "(14) 95555-1004" }
+
+### Voluntários: sem e-mail, deve responder 400
+POST http://localhost:3000/api/voluntarios
+Content-Type: application/json
+
+{ "nome": "Sem E-mail" }
+
+### Voluntários: e-mail repetido, deve responder 409
+POST http://localhost:3000/api/voluntarios
+Content-Type: application/json
+
+{ "nome": "Ana Repetida", "email": "ana.souza@exemplo.com" }
+
+### Voluntários: editar, deve responder 200
+PUT http://localhost:3000/api/voluntarios/2
+Content-Type: application/json
+
+{ "nome": "Bruno Lima", "email": "bruno.lima@exemplo.com", "telefone": "(14) 94444-1005" }
+
+### Voluntários: excluir quem tem inscrição, deve responder 409
+DELETE http://localhost:3000/api/voluntarios/1
+
+### Voluntários: excluir (troque o id pelo do voluntário cadastrado acima), deve responder 204
+DELETE http://localhost:3000/api/voluntarios/5
+
+### Atividades: catálogo com o projeto de cada uma
+GET http://localhost:3000/api/atividades
+
+### Inscrições: listar com voluntário e atividades
+GET http://localhost:3000/api/inscricoes
+
+### Inscrições: registrar com duas atividades, deve responder 201
+POST http://localhost:3000/api/inscricoes
+Content-Type: application/json
+
+{
+  "id_voluntario": 4,
+  "data_inicio": "2026-12-15",
+  "observacao": "Disponível às quintas",
+  "atividades": [
+    { "id_atividade": 1, "horas_semanais": 4 },
+    { "id_atividade": 2, "horas_semanais": 2 }
+  ]
+}
+
+### Inscrições: sem atividades, deve responder 400
+POST http://localhost:3000/api/inscricoes
+Content-Type: application/json
+
+{ "id_voluntario": 4, "data_inicio": "2026-12-15", "atividades": [] }
+
+### Inscrições: horas fora de 1 a 40, deve responder 400
+POST http://localhost:3000/api/inscricoes
+Content-Type: application/json
+
+{ "id_voluntario": 4, "data_inicio": "2026-12-15", "atividades": [{ "id_atividade": 1, "horas_semanais": 41 }] }
+
+### Inscrições: data que não existe, deve responder 400
+POST http://localhost:3000/api/inscricoes
+Content-Type: application/json
+
+{ "id_voluntario": 4, "data_inicio": "2026-02-30", "atividades": [{ "id_atividade": 1, "horas_semanais": 4 }] }
+
+### Inscrições: mesma atividade duas vezes, deve responder 400
+POST http://localhost:3000/api/inscricoes
+Content-Type: application/json
+
+{
+  "id_voluntario": 4,
+  "data_inicio": "2026-12-15",
+  "atividades": [
+    { "id_atividade": 1, "horas_semanais": 4 },
+    { "id_atividade": 1, "horas_semanais": 2 }
+  ]
+}
+
+### Inscrições: segunda atividade inexistente, deve responder 400 sem gravar nada (rollback)
+POST http://localhost:3000/api/inscricoes
+Content-Type: application/json
+
+{
+  "id_voluntario": 4,
+  "data_inicio": "2026-12-15",
+  "atividades": [
+    { "id_atividade": 1, "horas_semanais": 4 },
+    { "id_atividade": 999, "horas_semanais": 2 }
+  ]
+}
